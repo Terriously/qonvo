@@ -24,6 +24,10 @@ const faqs = [
     answer: "We implement enterprise-grade security measures including end-to-end encryption, secure data storage, and regular security audits to protect all visitor data. We also oblige by and provide comprehensive NDAs and confidentiality agreements."
   },
   {
+    question: "What if Fonely misunderstands a caller or gets something wrong?",
+    answer: "Fonely is trained specifically on your data and only discloses what you allow it to - it never makes anything up and can escalate to a human at any time."
+  },
+  {
     question: "How expensive is Fonely?",
     answer: "We charge a flat fee for every business we work with based on thier volume of calls."
   }
