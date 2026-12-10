@@ -1,5 +1,4 @@
 import barfootLogo from "@/assets/barfoot-thompson-logo.svg";
-import luminoLogo from "@/assets/lumino-logo.png.asset.json";
 import changLogo from "@/assets/chang-logo.png.asset.json";
 import protectLogo from "@/assets/protect-financial-logo.png.asset.json";
 import canterburyLogo from "@/assets/canterbury-refrigeration-logo.png.asset.json";
@@ -15,12 +14,6 @@ const TrustedBy = () => {
           <img
             src={barfootLogo}
             alt="Barfoot & Thompson"
-            loading="lazy"
-            className="h-12 md:h-16 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"
-          />
-          <img
-            src={luminoLogo.url}
-            alt="Lumino The Dentists"
             loading="lazy"
             className="h-12 md:h-16 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"
           />
