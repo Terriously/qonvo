@@ -18,7 +18,7 @@ import stevePhoto from "@/assets/testimonial-steve-sharp.jpg.asset.json";
 import priyaPhoto from "@/assets/testimonial-priya.jpg.asset.json";
 import hamishPhoto from "@/assets/testimonial-hamish.jpg.asset.json";
 
-const CALENDLY = "https://calendly.com/terry-wen333/fonely-ai";
+const CALENDLY = "https://calendly.com/terry-fonelyai/30min";
 
 const problems = [
   { icon: PhoneOff, text: "Calls ringing out while you're at inspections or grabbing lunch." },
@@ -107,7 +107,7 @@ const PropertyManagement = () => {
       <header className="fixed top-0 w-full bg-background/80 backdrop-blur-sm z-50 border-b">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="text-xl font-bold text-primary">Fonely</Link>
-          <Button onClick={() => scrollTo("demo")}>Book a live demo</Button>
+          <Button onClick={() => window.open(CALENDLY, "_blank")}>Ask about a trial</Button>
         </div>
       </header>
 
@@ -122,7 +122,7 @@ const PropertyManagement = () => {
                 Jess answers your phones 24/7 in a natural Kiwi voice. She sorts urgent maintenance from routine questions, books inspections and emails your team a summary of every call.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" onClick={() => scrollTo("demo")}>Book a live demo</Button>
+                <Button size="lg" onClick={() => window.open(CALENDLY, "_blank")}>Ask about a trial</Button>
                 <Button size="lg" variant="outline" onClick={() => setIsPlaying(toggleAudio())}>
                   {isPlaying ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
                   {isPlaying ? "Pause call" : "Hear Jess answer a call"}
@@ -261,7 +261,7 @@ const PropertyManagement = () => {
               {field("email", "Email", "email")}
               {field("phone", "Phone", "tel")}
               {field("properties", "Number of properties managed", "number")}
-              <Button type="submit" className="w-full" size="lg" disabled={sending}>{sending ? "Sending..." : "Book a live demo"}</Button>
+              <Button type="submit" className="w-full" size="lg" disabled={sending}>{sending ? "Sending..." : "Ask about a trial"}</Button>
             </form>
           </div>
         </section>
