@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import arohaPhoto from "@/assets/testimonial-aroha.jpg.asset.json";
-import benPhoto from "@/assets/testimonial-ben.jpg.asset.json";
+import stevePhoto from "@/assets/testimonial-steve-sharp.jpg.asset.json";
 import priyaPhoto from "@/assets/testimonial-priya.jpg.asset.json";
 import hamishPhoto from "@/assets/testimonial-hamish.jpg.asset.json";
 
@@ -49,7 +49,7 @@ const steps = [
 
 const testimonials = [
   { name: "Aroha Ngata", photo: arohaPhoto.url, role: "Property Manager, Auckland", quote: "Our phones used to ring non-stop with tenant enquiries. Now Jess handles most of the routine questions, like bin days and rent confirmations, before they ever reach us." },
-  { name: "Steve Sharp", photo: benPhoto.url, role: "Branch Manager, Whangarei", quote: "I was paying overtime for my property managers to pick up calls afterhours. Now, Jess is the first responder." },
+  { name: "Steve Sharp", photo: stevePhoto.url, role: "Branch Manager, Whangarei", quote: "I was paying overtime for my property managers to pick up calls afterhours. Now, Jess is the first responder." },
   { name: "Priya Sharma", photo: priyaPhoto.url, role: "Body Corporate Manager, Wellington", quote: "Whether we're out at inspections or every line is busy, owners and residents feel looked after because nobody waits on hold anymore." },
   { name: "Hamish McLeod", photo: hamishPhoto.url, role: "Holiday Rental Manager, Queenstown", quote: "Jess reliably tells a genuine burst pipe from a general question, and wakes our on-call person only when it really matters." },
 ];
