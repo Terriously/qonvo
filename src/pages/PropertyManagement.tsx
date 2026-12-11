@@ -210,7 +210,7 @@ const PropertyManagement = () => {
             <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
               {[
                 { value: "70%", label: "Resolution rate" },
-                { value: "20%", label: "Of the cost of human staff" },
+                { value: "20%", label: "Cost of human staff" },
                 { value: "97%", label: "Accuracy" },
               ].map((r) => (
                 <div key={r.label} className="rounded-xl border bg-card p-8 text-center">
