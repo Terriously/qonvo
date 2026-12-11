@@ -10,7 +10,7 @@ import { toggleAudio } from "@/utils/audio";
 import {
   Siren, MessageCircleQuestion, PhoneCall, CalendarCheck, Mail, Languages,
   Home, Building, Palmtree, Settings2, PhoneForwarded, Headphones,
-  Play, Pause, PhoneOff, Moon, Clock, Quote, MapPin, User,
+  Play, Pause, PhoneOff, Moon, Clock, Quote, MapPin, User, Users,
 } from "lucide-react";
 
 import arohaPhoto from "@/assets/testimonial-aroha.jpg.asset.json";
@@ -27,7 +27,7 @@ const problems = [
 ];
 
 const features = [
-  { icon: Siren, title: "Sorts urgent calls", text: "Tells a burst pipe or no hot water apart from a general question, and escalates emergencies to your on-call person straight away, day or night." },
+  { icon: Users, title: "Doesn't replace your team", text: "Jess holds a naturally sounding conversation in a local tone. It replaces a menu system or offshore call center, not your team." },
   { icon: MessageCircleQuestion, title: "Answers routine questions", text: "Rent payments, office hours, bond, who their property manager is. Only complex calls are passed to your team." },
   { icon: Languages, title: "Speaks other languages", text: "Talks to tenants in their own language and switches mid-call when needed." },
 ];
