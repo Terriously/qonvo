@@ -1,125 +1,266 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Building2, Wrench, CalendarCheck, PhoneIncoming, Clock, TrendingDown, Users, Play, Pause } from "lucide-react";
-import Header from "@/components/Header";
-import TrustedBy from "@/components/TrustedBy";
-import ConnectApps from "@/components/ConnectApps";
-import Footer from "@/components/Footer";
+import { useToast } from "@/components/ui/use-toast";
+import { supabase } from "@/lib/supabaseClient";
 import { toggleAudio } from "@/utils/audio";
+import {
+  Siren, MessageCircleQuestion, PhoneCall, CalendarCheck, Mail, Languages,
+  Home, Building, Palmtree, Settings2, PhoneForwarded, Headphones,
+  Play, Pause, PhoneOff, Moon, Clock, Quote, MapPin, User,
+} from "lucide-react";
 
 const CALENDLY = "https://calendly.com/terry-wen333/fonely-ai";
 
-const features = [
-  { icon: PhoneIncoming, title: "Tenant Calls, Answered", description: "Every tenant call picked up 24/7 — rent questions, lease queries and general enquiries handled instantly." },
-  { icon: Wrench, title: "Maintenance Requests", description: "Fonely logs repair requests, triages urgency and escalates emergencies to your team or trusted tradies." },
-  { icon: CalendarCheck, title: "Viewings & Inspections", description: "Prospective tenants book viewings and routine inspections straight into your calendar." },
+const problems = [
+  { icon: PhoneOff, text: "Calls ringing out while you're at inspections or grabbing lunch." },
+  { icon: Moon, text: "After-hours maintenance calls going straight to voicemail." },
+  { icon: Clock, text: "Hours lost to rent-due dates, bin days and \u201cdid you get my payment?\u201d" },
 ];
 
-const metrics = [
-  { icon: Clock, value: "24/7", label: "Tenant support, after hours included" },
-  { icon: Users, value: "100%", label: "of calls answered, no voicemail" },
-  { icon: TrendingDown, value: "10%", label: "monthly cost of an employee" },
+const features = [
+  { icon: Siren, title: "Sorts urgent calls", text: "Tells a burst pipe or no hot water apart from a general question, and escalates emergencies to your on-call person straight away, day or night." },
+  { icon: MessageCircleQuestion, title: "Answers routine questions", text: "Rent payments, office hours, bond, who their property manager is. Only complex calls are passed to your team." },
+  { icon: PhoneCall, title: "Always answers", text: "Picks up 24/7, takes multiple calls at once, and nobody waits on hold, even over the Christmas break." },
+  { icon: CalendarCheck, title: "Books appointments", text: "Viewings, routine inspections, move-in and move-out checks and tradie visits go straight into your team's calendars." },
+  { icon: Mail, title: "Call summaries to your inbox", text: "Every call ends with an email summary and transcript: caller name, property address, issue and urgency. No more scribbled callback notes." },
+  { icon: Languages, title: "Speaks other languages", text: "Talks to tenants in their own language and switches mid-call when needed." },
+];
+
+const audiences = [
+  { icon: Home, title: "Residential rental management", text: "Handles tenant enquiries and maintenance calls across your whole rent roll." },
+  { icon: Building, title: "Body corporate management", text: "Fields owner and resident calls about common areas, levies and building issues." },
+  { icon: Palmtree, title: "Holiday homes and short-term rentals", text: "Looks after guests around the clock, from check-in questions to late-night issues." },
+];
+
+const steps = [
+  { icon: Settings2, title: "We set Jess up for your business", text: "Your FAQs, urgency rules and on-call contacts." },
+  { icon: PhoneForwarded, title: "Forward your calls", text: "Keep your existing number." },
+  { icon: Headphones, title: "Jess picks up", text: "Your team gets summaries and only the calls that need them." },
 ];
 
 const faqs = [
-  { q: "Can Fonely handle after-hours emergency maintenance calls?", a: "Yes. Fonely identifies urgent issues like leaks, power outages or lockouts and escalates them to your on-call contact or nominated tradie straight away." },
-  { q: "Does Fonely work with my property management software?", a: "Fonely can log calls, maintenance requests and bookings, and our team can help connect it to your existing CRM or property management tools." },
-  { q: "Can it book viewings for prospective tenants?", a: "Absolutely. Fonely answers questions about listings and books viewings directly into your calendar." },
-  { q: "What if a tenant asks something Fonely doesn't know?", a: "Fonely is trained specifically on your data and only discloses what you allow it to - it never makes anything up and can escalate to a human at any time." },
+  { q: "Will tenants know it's AI?", a: "Jess sounds natural and friendly, and she'll be upfront if a caller asks. Most tenants simply care that their call is answered and sorted quickly." },
+  { q: "What happens with an emergency after hours?", a: "Jess recognises urgent issues like burst pipes, no hot water or lockouts, and escalates them to your on-call person straight away, day or night." },
+  { q: "Does it work with our property management software?", a: "We connect via integrations. Ask us about yours." },
+  { q: "Can we keep our existing phone number?", a: "Yes. You simply forward your calls to Jess, and your number stays the same." },
+  { q: "How long does setup take?", a: "We work with you to set Jess up with your FAQs, urgency rules and on-call contacts, then you forward your calls. Book a demo and we'll walk you through the timeline for your business." },
+  { q: "Does Jess replace our receptionist?", a: "No. She handles overflow, after-hours and repetitive calls so your team can focus on tenants and owners." },
 ];
 
+const emptyForm = { name: "", company: "", email: "", phone: "", properties: "" };
+
 const PropertyManagement = () => {
+  const { toast } = useToast();
   const [isPlaying, setIsPlaying] = useState(false);
+  const [form, setForm] = useState(emptyForm);
+  const [sending, setSending] = useState(false);
+
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSending(true);
+    try {
+      const { error } = await supabase.functions.invoke("send-lead-email", {
+        body: {
+          to: "terry.wen333@gmail.com",
+          subject: `New property management demo request from ${form.name}`,
+          formData: {
+            firstName: form.name, lastName: "", email: form.email, phone: form.phone,
+            company: form.company, type: "customer",
+            message: `Properties managed: ${form.properties}`, consent: true,
+          },
+        },
+      });
+      if (error) throw error;
+      toast({ title: "Thanks, we'll be in touch soon!" });
+      setForm(emptyForm);
+    } catch {
+      toast({ title: "Something went wrong", description: "Please try again or book a demo directly.", variant: "destructive" });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const field = (key: keyof typeof emptyForm, label: string, type = "text") => (
+    <div className="space-y-2">
+      <Label htmlFor={key}>{label}</Label>
+      <Input id={key} type={type} required value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
+    </div>
+  );
 
   return (
-    <div className="min-h-screen">
-      <Header />
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="fixed top-0 w-full bg-background/80 backdrop-blur-sm z-50 border-b">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          <Link to="/" className="text-xl font-bold text-primary">Fonely</Link>
+          <Button onClick={() => scrollTo("demo")}>Book a live demo</Button>
+        </div>
+      </header>
+
       <main className="pt-16">
-        <section
-          className="min-h-[calc(100vh-4rem)] flex items-center justify-center relative"
-          style={{ backgroundImage: "url(/hero-bg.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-white/90 to-gray-50/95" />
-          <div className="container px-4 md:px-6 relative z-10 flex flex-col items-center space-y-8 text-center">
-            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10">
-              <Building2 className="w-8 h-8 text-primary" />
+        {/* Hero */}
+        <section className="py-16 md:py-28">
+          <div className="container px-4 md:px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <p className="text-sm font-medium text-primary uppercase tracking-widest">Jess · AI receptionist for NZ property managers</p>
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tight">No tenant call goes unanswered.</h1>
+              <p className="text-lg md:text-xl text-muted-foreground">
+                Jess answers your phones 24/7 in a natural Kiwi voice. She sorts urgent maintenance from routine questions, books inspections and emails your team a summary of every call.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" onClick={() => scrollTo("demo")}>Book a live demo</Button>
+                <Button size="lg" variant="outline" onClick={() => setIsPlaying(toggleAudio())}>
+                  {isPlaying ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
+                  {isPlaying ? "Pause call" : "Hear Jess answer a call"}
+                </Button>
+              </div>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter animate-fadeIn max-w-4xl">
-              The AI receptionist for <span className="text-primary">property managers</span>
-            </h1>
-            <p className="max-w-[640px] text-gray-500 md:text-xl animate-fadeIn">
-              Never miss a tenant call again. Fonely handles maintenance requests, rent queries and viewing bookings 24/7 — so your team can focus on growing the rent roll.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" variant="outline" className="bg-white text-primary border-primary hover:bg-white/90" onClick={() => setIsPlaying(toggleAudio())}>
-                {isPlaying ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />} {isPlaying ? "Pause Demo" : "Hear it in Action"}
-              </Button>
-              <Button size="lg" onClick={() => window.open(CALENDLY, "_blank")}>Book a Demo</Button>
+            <div className="rounded-2xl border bg-card shadow-xl p-6 space-y-5 max-w-md w-full mx-auto">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground"><PhoneCall className="w-4 h-4 text-primary" /> Call summary · 2:14am</div>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-destructive/10 text-destructive">Urgent</span>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3"><User className="w-4 h-4 text-muted-foreground" /><span className="font-medium">Sarah Thompson</span><span className="text-xs text-muted-foreground">Tenant</span></div>
+                <div className="flex items-center gap-3"><MapPin className="w-4 h-4 text-muted-foreground" /><span>14 Riccarton Road, Christchurch</span></div>
+                <div className="rounded-lg bg-muted p-3">
+                  <p className="text-xs text-muted-foreground mb-1">Issue</p>
+                  <p className="font-medium">Hot water cylinder leaking</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-primary"><Siren className="w-4 h-4" /> Escalated to on-call manager</div>
             </div>
           </div>
         </section>
 
-        <TrustedBy />
-
-        <section id="how-it-works" className="py-24 bg-white">
+        {/* Problem */}
+        <section className="py-16 bg-muted/50 border-y">
           <div className="container px-4 md:px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold mb-4">Built for Property Management</h2>
-              <p className="text-gray-500 max-w-2xl mx-auto">Take the phone load off your property managers without hiring more staff</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">Your phone doesn't stop, and neither do tenants.</h2>
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {problems.map((p) => (
+                <div key={p.text} className="flex gap-4 items-start">
+                  <p.icon className="w-6 h-6 text-primary shrink-0" strokeWidth={1.5} />
+                  <p className="text-muted-foreground">{p.text}</p>
+                </div>
+              ))}
             </div>
-            <div className="grid md:grid-cols-3 gap-8">
+          </div>
+        </section>
+
+        {/* Features */}
+        <section className="py-20 md:py-24">
+          <div className="container px-4 md:px-6">
+            <h2 className="text-3xl font-bold text-center mb-12">What Jess does</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {features.map((f) => (
-                <div key={f.title} className="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
-                    <f.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{f.title}</h3>
-                  <p className="text-gray-500">{f.description}</p>
+                <div key={f.title} className="rounded-xl border bg-card p-6">
+                  <f.icon className="w-7 h-7 text-primary mb-4" strokeWidth={1.5} />
+                  <h3 className="text-lg font-semibold mb-2">{f.title}</h3>
+                  <p className="text-muted-foreground">{f.text}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="metrics" className="py-24 bg-gray-50">
+        {/* Who it's for */}
+        <section className="py-20 bg-muted/50">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold text-center mb-12">The Maths Is Simple</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {metrics.map((m) => (
-                <div key={m.label} className="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm">
-                  <m.icon className="w-8 h-8 text-primary mb-4" />
-                  <div className="text-3xl font-bold mb-2">{m.value}</div>
-                  <div className="text-gray-500 text-center">{m.label}</div>
+            <h2 className="text-3xl font-bold text-center mb-12">Who it's for</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {audiences.map((a) => (
+                <div key={a.title} className="rounded-xl bg-card border p-6 text-center">
+                  <a.icon className="w-8 h-8 text-primary mx-auto mb-4" strokeWidth={1.5} />
+                  <h3 className="font-semibold mb-2">{a.title}</h3>
+                  <p className="text-muted-foreground text-sm">{a.text}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <div id="connect-apps"><ConnectApps /></div>
-
-        <section id="faq" className="py-24 bg-primary text-primary-foreground">
+        {/* How it works */}
+        <section className="py-20 md:py-24">
           <div className="container px-4 md:px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
-              <p className="text-primary-foreground/70 max-w-2xl mx-auto">Common questions from property managers</p>
-            </div>
-            <div className="max-w-3xl mx-auto">
-              <Accordion type="single" collapsible className="w-full">
-                {faqs.map((f, i) => (
-                  <AccordionItem key={i} value={`item-${i}`}>
-                    <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
-                    <AccordionContent>{f.a}</AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+            <h2 className="text-3xl font-bold text-center mb-12">How it works</h2>
+            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+              {steps.map((s, i) => (
+                <div key={s.title} className="text-center">
+                  <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mx-auto mb-4 font-bold">{i + 1}</div>
+                  <h3 className="font-semibold mb-2">{s.title}</h3>
+                  <p className="text-muted-foreground">{s.text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        <Footer />
+        {/* Results */}
+        <section className="py-20 bg-muted/50">
+          <div className="container px-4 md:px-6">
+            <h2 className="text-3xl font-bold text-center mb-12">Results</h2>
+            <div className="grid md:grid-cols-3 gap-6 mb-10">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="rounded-xl bg-card border p-8 text-center text-muted-foreground">[Add real stat]</div>
+              ))}
+            </div>
+            <figure className="max-w-2xl mx-auto text-center">
+              <Quote className="w-8 h-8 text-primary mx-auto mb-4" strokeWidth={1.5} />
+              <blockquote className="text-lg text-muted-foreground italic">[Add real customer quote, name and company]</blockquote>
+            </figure>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-20 md:py-24">
+          <div className="container px-4 md:px-6 max-w-3xl">
+            <h2 className="text-3xl font-bold text-center mb-10">Frequently asked questions</h2>
+            <Accordion type="single" collapsible>
+              {faqs.map((f, i) => (
+                <AccordionItem key={i} value={`q-${i}`}>
+                  <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section id="demo" className="py-20 md:py-24 bg-primary text-primary-foreground">
+          <div className="container px-4 md:px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-4">
+              <h2 className="text-3xl md:text-4xl font-bold">See Jess handle your calls this summer.</h2>
+              <p className="text-primary-foreground/80 text-lg">Tell us a bit about your business and we'll organise a live demo.</p>
+              <Button variant="secondary" size="lg" onClick={() => window.open(CALENDLY, "_blank")}>Pick a time in our calendar</Button>
+            </div>
+            <form onSubmit={submit} className="rounded-2xl bg-card text-card-foreground p-6 space-y-4 shadow-xl">
+              {field("name", "Name")}
+              {field("company", "Company")}
+              {field("email", "Email", "email")}
+              {field("phone", "Phone", "tel")}
+              {field("properties", "Number of properties managed", "number")}
+              <Button type="submit" className="w-full" size="lg" disabled={sending}>{sending ? "Sending..." : "Book a live demo"}</Button>
+            </form>
+          </div>
+        </section>
       </main>
+
+      <footer className="py-10 border-t">
+        <div className="container px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <p>Fonely AI · Christchurch, New Zealand</p>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-primary">Privacy policy</a>
+            <a href="mailto:terry@fonelyai.com" className="hover:text-primary">Contact</a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
