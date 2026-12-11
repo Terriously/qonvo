@@ -80,7 +80,7 @@ const Header = () => {
         <Button 
           size="lg" 
           className="bg-primary hover:bg-primary/90" 
-          onClick={() => window.open("https://fonelyportal.lovable.app", "_blank")}
+          disabled
         >
           Client Login
         </Button>

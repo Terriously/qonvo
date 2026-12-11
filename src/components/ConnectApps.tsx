@@ -8,7 +8,7 @@ const plans = [
     priceNote: "per month",
     features: ["Pay as you go", "Default script", "One number"],
     cta: "Get Started",
-    ctaHref: "https://fonelyportal.lovable.app",
+    ctaHref: "",
     highlighted: false,
   },
   {
@@ -83,7 +83,7 @@ const ConnectApps = () => {
                     : "w-full"
                 }
                 variant={plan.highlighted ? "default" : "outline"}
-                onClick={() => window.open(plan.ctaHref, "_blank")}
+                disabled={!plan.ctaHref} onClick={() => plan.ctaHref && window.open(plan.ctaHref, "_blank")}
               >
                 {plan.cta}
               </Button>
