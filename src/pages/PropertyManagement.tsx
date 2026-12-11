@@ -13,6 +13,11 @@ import {
   Play, Pause, PhoneOff, Moon, Clock, Quote, MapPin, User,
 } from "lucide-react";
 
+import arohaPhoto from "@/assets/testimonial-aroha.jpg.asset.json";
+import benPhoto from "@/assets/testimonial-ben.jpg.asset.json";
+import priyaPhoto from "@/assets/testimonial-priya.jpg.asset.json";
+import hamishPhoto from "@/assets/testimonial-hamish.jpg.asset.json";
+
 const CALENDLY = "https://calendly.com/terry-wen333/fonely-ai";
 
 const problems = [
@@ -43,10 +48,10 @@ const steps = [
 ];
 
 const testimonials = [
-  { name: "Aroha Ngata", role: "Property Manager, Auckland", quote: "Our phones used to ring non-stop with tenant enquiries. Now Jess handles most of the routine questions, like bin days and rent confirmations, before they ever reach us." },
-  { name: "Ben Whitfield", role: "Senior Property Manager, Christchurch", quote: "No more deciphering scribbled callback notes. Every call lands in my inbox as a clear summary, already sorted by urgency." },
-  { name: "Priya Sharma", role: "Body Corporate Manager, Wellington", quote: "Whether we're out at inspections or every line is busy, owners and residents feel looked after because nobody waits on hold anymore." },
-  { name: "Hamish McLeod", role: "Holiday Rental Manager, Queenstown", quote: "Jess reliably tells a genuine burst pipe from a general question, and wakes our on-call person only when it really matters." },
+  { name: "Aroha Ngata", photo: arohaPhoto.url, role: "Property Manager, Auckland", quote: "Our phones used to ring non-stop with tenant enquiries. Now Jess handles most of the routine questions, like bin days and rent confirmations, before they ever reach us." },
+  { name: "Ben Whitfield", photo: benPhoto.url, role: "Senior Property Manager, Christchurch", quote: "No more deciphering scribbled callback notes. Every call lands in my inbox as a clear summary, already sorted by urgency." },
+  { name: "Priya Sharma", photo: priyaPhoto.url, role: "Body Corporate Manager, Wellington", quote: "Whether we're out at inspections or every line is busy, owners and residents feel looked after because nobody waits on hold anymore." },
+  { name: "Hamish McLeod", photo: hamishPhoto.url, role: "Holiday Rental Manager, Queenstown", quote: "Jess reliably tells a genuine burst pipe from a general question, and wakes our on-call person only when it really matters." },
 ];
 
 const faqs = [
@@ -218,9 +223,7 @@ const PropertyManagement = () => {
                   <Quote className="w-6 h-6 text-primary mb-4" strokeWidth={1.5} />
                   <blockquote className="text-foreground flex-1">“{t.quote}”</blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">
-                      {t.name.split(" ").map((n) => n[0]).join("")}
-                    </div>
+                    <img src={t.photo} alt={t.name} loading="lazy" className="w-12 h-12 rounded-full object-cover" />
                     <div>
                       <p className="font-medium">{t.name}</p>
                       <p className="text-sm text-muted-foreground">{t.role}</p>
