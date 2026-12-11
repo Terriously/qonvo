@@ -203,6 +203,25 @@ const PropertyManagement = () => {
           </div>
         </section>
 
+        {/* Expected results */}
+        <section className="py-20 md:py-24 border-t">
+          <div className="container px-4 md:px-6">
+            <h2 className="text-3xl font-bold text-center mb-12">Expected results</h2>
+            <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              {[
+                { value: "70%", label: "Resolution rate" },
+                { value: "20%", label: "Of the cost of human staff" },
+                { value: "97%", label: "Accuracy" },
+              ].map((r) => (
+                <div key={r.label} className="rounded-xl border bg-card p-8 text-center">
+                  <p className="text-5xl font-bold text-primary">{r.value}</p>
+                  <p className="mt-2 text-muted-foreground">{r.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Testimonials */}
         <section className="py-20 bg-muted/50">
           <div className="container px-4 md:px-6">
