@@ -119,7 +119,7 @@ const PropertyManagement = () => {
               <p className="text-sm font-medium text-primary uppercase tracking-widest">Jess · AI receptionist for NZ property managers</p>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight">No tenant call goes unanswered.</h1>
               <p className="text-lg md:text-xl text-muted-foreground">
-                Jess answers your phones 24/7 in a natural Kiwi voice. She sorts urgent maintenance from routine questions, books inspections and emails your team a summary of every call.
+                Jess answers your phones 24/7 in a natural Kiwi voice. She sorts urgent requests from routine questions and texts or forwards only the ones that matter.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" onClick={() => window.open(CALENDLY, "_blank")}>Ask about a trial</Button>
