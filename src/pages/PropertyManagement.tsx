@@ -281,7 +281,7 @@ const PropertyManagement = () => {
 
       <footer className="py-10 border-t">
         <div className="container px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>Fonely AI · Christchurch, New Zealand</p>
+          <p>Fonely AI · New Zealand</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-primary">Privacy policy</a>
             <a href="mailto:terry@fonelyai.com" className="hover:text-primary">Contact</a>
