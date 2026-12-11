@@ -56,7 +56,7 @@ const faqs = [
   { q: "What happens with an emergency after hours?", a: "Jess recognises urgent issues like burst pipes, no hot water or lockouts, and escalates them to your on-call person straight away, day or night." },
   { q: "Does it work with our property management software?", a: "We connect via integrations. Ask us about yours." },
   { q: "Can we keep our existing phone number?", a: "Yes. You simply forward your calls to Jess, and your number stays the same." },
-  { q: "How long does setup take?", a: "We work with you to set Jess up with your FAQs, urgency rules and on-call contacts, then you forward your calls. Book a demo and we'll walk you through the timeline for your business." },
+  { q: "How long does setup take?", a: "We work with you to set Jess up with your FAQs, urgency rules and on-call contacts, then you forward your calls. Starter plans can take as little as 3 days. Book a demo and we'll walk you through the timeline for your business." },
   { q: "Does Jess replace our receptionist?", a: "No. She handles overflow, after-hours and repetitive calls so your team can focus on tenants and owners." },
 ];
 
