@@ -23,7 +23,7 @@ const plans = [
       "Dedicated support",
     ],
     cta: "Book a Demo",
-    ctaHref: "https://calendly.com/terry-wen333/fonely-ai",
+    ctaHref: "https://calendly.com/terry-fonelyai/30min",
     highlighted: true,
   },
   {
@@ -38,7 +38,7 @@ const plans = [
       "CRM integrations",
     ],
     cta: "Talk to Sales",
-    ctaHref: "https://calendly.com/terry-wen333/fonely-ai",
+    ctaHref: "https://calendly.com/terry-fonelyai/30min",
     highlighted: false,
   },
 ];

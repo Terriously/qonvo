@@ -65,7 +65,7 @@ const Hero = () => {
             <Button 
               size="lg" 
               className="bg-primary hover:bg-primary/90" 
-              onClick={() => window.open("https://calendly.com/terry-wen333/fonely-ai", "_blank")}
+              onClick={() => window.open("https://calendly.com/terry-fonelyai/30min", "_blank")}
             >
               Book a Demo
             </Button>
