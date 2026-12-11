@@ -80,9 +80,9 @@ const Header = () => {
         <Button 
           size="lg" 
           className="bg-primary hover:bg-primary/90" 
-          disabled
+          asChild
         >
-          Client Login
+          <Link to="/property-management">For Property Managers</Link>
         </Button>
       </div>
     </header>
