@@ -76,7 +76,7 @@ const PropertyManagement = () => {
     try {
       const { error } = await supabase.functions.invoke("send-lead-email", {
         body: {
-          to: "terry.wen333@gmail.com",
+          to: "terry@fonelyai.com",
           subject: `New property management demo request from ${form.name}`,
           formData: {
             firstName: form.name, lastName: "", email: form.email, phone: form.phone,

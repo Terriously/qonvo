@@ -32,7 +32,7 @@ const LeadGenForm = () => {
     try {
       const { data, error } = await supabase.functions.invoke('send-lead-email', {
         body: {
-          to: "terry.wen333@gmail.com",
+          to: "terry@fonelyai.com",
           subject: `New Lead from ${values.firstName} ${values.lastName}`,
           formData: values
         }

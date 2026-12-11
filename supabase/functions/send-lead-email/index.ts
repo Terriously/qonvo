@@ -55,7 +55,7 @@ serve(async (req) => {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: 'Qunvo <onboarding@resend.dev>',
+        from: 'Fonely <onboarding@resend.dev>',
         to: [to],
         subject: subject,
         html: emailHtml,
