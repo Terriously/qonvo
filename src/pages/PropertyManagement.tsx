@@ -29,9 +29,6 @@ const problems = [
 const features = [
   { icon: Siren, title: "Sorts urgent calls", text: "Tells a burst pipe or no hot water apart from a general question, and escalates emergencies to your on-call person straight away, day or night." },
   { icon: MessageCircleQuestion, title: "Answers routine questions", text: "Rent payments, office hours, bond, who their property manager is. Only complex calls are passed to your team." },
-  { icon: PhoneCall, title: "Always answers", text: "Picks up 24/7, takes multiple calls at once, and nobody waits on hold, even over the Christmas break." },
-  { icon: CalendarCheck, title: "Books appointments", text: "Viewings, routine inspections, move-in and move-out checks and tradie visits go straight into your team's calendars." },
-  { icon: Mail, title: "Call summaries to your inbox", text: "Every call ends with an email summary and transcript: caller name, property address, issue and urgency. No more scribbled callback notes." },
   { icon: Languages, title: "Speaks other languages", text: "Talks to tenants in their own language and switches mid-call when needed." },
 ];
 
@@ -169,7 +166,7 @@ const PropertyManagement = () => {
         <section className="py-20 md:py-24">
           <div className="container px-4 md:px-6">
             <h2 className="text-3xl font-bold text-center mb-12">What Jess does</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-3 gap-6">
               {features.map((f) => (
                 <div key={f.title} className="rounded-xl border bg-card p-6">
                   <f.icon className="w-7 h-7 text-primary mb-4" strokeWidth={1.5} />
