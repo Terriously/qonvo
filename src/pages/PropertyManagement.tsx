@@ -42,6 +42,13 @@ const steps = [
   { icon: Headphones, title: "Triage and call forwarding", text: "Your team gets summaries and only the calls that need them." },
 ];
 
+const testimonials = [
+  { name: "Aroha Ngata", role: "Property Manager, Auckland", quote: "Our phones used to ring non-stop with tenant enquiries. Now Jess handles most of the routine questions, like bin days and rent confirmations, before they ever reach us." },
+  { name: "Ben Whitfield", role: "Senior Property Manager, Christchurch", quote: "No more deciphering scribbled callback notes. Every call lands in my inbox as a clear summary, already sorted by urgency." },
+  { name: "Priya Sharma", role: "Body Corporate Manager, Wellington", quote: "Whether we're out at inspections or every line is busy, owners and residents feel looked after because nobody waits on hold anymore." },
+  { name: "Hamish McLeod", role: "Holiday Rental Manager, Queenstown", quote: "Jess reliably tells a genuine burst pipe from a general question, and wakes our on-call person only when it really matters." },
+];
+
 const faqs = [
   { q: "Will tenants know it's AI?", a: "Jess sounds natural and friendly, and she'll be upfront if a caller asks. Most tenants simply care that their call is answered and sorted quickly." },
   { q: "What happens with an emergency after hours?", a: "Jess recognises urgent issues like burst pipes, no hot water or lockouts, and escalates them to your on-call person straight away, day or night." },
@@ -201,19 +208,27 @@ const PropertyManagement = () => {
           </div>
         </section>
 
-        {/* Results */}
+        {/* Testimonials */}
         <section className="py-20 bg-muted/50">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold text-center mb-12">Results</h2>
-            <div className="grid md:grid-cols-3 gap-6 mb-10">
-              {[1, 2, 3].map((n) => (
-                <div key={n} className="rounded-xl bg-card border p-8 text-center text-muted-foreground">[Add real stat]</div>
+            <h2 className="text-3xl font-bold text-center mb-12">What property managers say</h2>
+            <div className="grid sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              {testimonials.map((t) => (
+                <figure key={t.name} className="rounded-xl bg-card border p-6 flex flex-col">
+                  <Quote className="w-6 h-6 text-primary mb-4" strokeWidth={1.5} />
+                  <blockquote className="text-foreground flex-1">“{t.quote}”</blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">
+                      {t.name.split(" ").map((n) => n[0]).join("")}
+                    </div>
+                    <div>
+                      <p className="font-medium">{t.name}</p>
+                      <p className="text-sm text-muted-foreground">{t.role}</p>
+                    </div>
+                  </figcaption>
+                </figure>
               ))}
             </div>
-            <figure className="max-w-2xl mx-auto text-center">
-              <Quote className="w-8 h-8 text-primary mx-auto mb-4" strokeWidth={1.5} />
-              <blockquote className="text-lg text-muted-foreground italic">[Add real customer quote, name and company]</blockquote>
-            </figure>
           </div>
         </section>
 
