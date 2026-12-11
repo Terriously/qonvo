@@ -37,9 +37,9 @@ const audiences = [
 ];
 
 const steps = [
-  { icon: Settings2, title: "We set Jess up for your business", text: "Your FAQs, urgency rules and on-call contacts." },
-  { icon: PhoneForwarded, title: "Forward your calls", text: "Keep your existing number." },
-  { icon: Headphones, title: "Jess picks up", text: "Your team gets summaries and only the calls that need them." },
+  { icon: Settings2, title: "Custom setup for your business", text: "Your FAQs, urgency rules and on-call contacts." },
+  { icon: PhoneForwarded, title: "Keep your existing number", text: "Jess replaces a menu system or call center." },
+  { icon: Headphones, title: "Triage and call forwarding", text: "Your team gets summaries and only the calls that need them." },
 ];
 
 const faqs = [
