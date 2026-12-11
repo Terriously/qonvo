@@ -10,7 +10,7 @@ import { PersonalInfo } from "./lead-gen/PersonalInfo";
 import { ContactInfo } from "./lead-gen/ContactInfo";
 import { CompanyInfo } from "./lead-gen/CompanyInfo";
 import { formSchema, type FormValues } from "./lead-gen/FormSchema";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "@/integrations/supabase/client";
 
 const LeadGenForm = () => {
   const { toast } = useToast();
@@ -30,12 +30,10 @@ const LeadGenForm = () => {
 
   const onSubmit = async (values: FormValues) => {
     try {
-      const { data, error } = await supabase.functions.invoke('send-lead-email', {
-        body: {
-          to: "terry@fonelyai.com",
-          subject: `New Lead from ${values.firstName} ${values.lastName}`,
-          formData: values
-        }
+      const { error } = await supabase.from("lead_submissions").insert({
+        source: "homepage", name: `${values.firstName} ${values.lastName}`.trim(),
+        company: values.company || null, email: values.email, phone: values.phone || null,
+        details: `Type: ${values.type}\n${values.message}`,
       });
 
       if (error) {

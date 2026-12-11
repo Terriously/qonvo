@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useToast } from "@/components/ui/use-toast";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "@/integrations/supabase/client";
 import { toggleAudio } from "@/utils/audio";
 import {
   Siren, MessageCircleQuestion, PhoneCall, CalendarCheck, Mail, Languages,
@@ -74,16 +74,9 @@ const PropertyManagement = () => {
     e.preventDefault();
     setSending(true);
     try {
-      const { error } = await supabase.functions.invoke("send-lead-email", {
-        body: {
-          to: "terry@fonelyai.com",
-          subject: `New property management demo request from ${form.name}`,
-          formData: {
-            firstName: form.name, lastName: "", email: form.email, phone: form.phone,
-            company: form.company, type: "customer",
-            message: `Properties managed: ${form.properties}`, consent: true,
-          },
-        },
+      const { error } = await supabase.from("lead_submissions").insert({
+        source: "property-management", name: form.name, company: form.company || null,
+        email: form.email, phone: form.phone || null, details: `Properties managed: ${form.properties}`,
       });
       if (error) throw error;
       toast({ title: "Thanks, we'll be in touch soon!" });
