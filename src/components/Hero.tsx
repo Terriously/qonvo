@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, Play, Pause } from "lucide-react";
-import { toggleAudio, isAudioPlaying } from "@/utils/audio";
+import { toggleHomepageAudio, isAudioPlaying } from "@/utils/audio";
 import { useState, useEffect } from "react";
 
 
@@ -20,7 +20,7 @@ const Hero = () => {
   }, [professions.length]);
 
   const handleAudioToggle = () => {
-    const playing = toggleAudio();
+    const playing = toggleHomepageAudio();
     setIsPlaying(playing);
   };
 

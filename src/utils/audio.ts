@@ -1,23 +1,34 @@
 import demoAudio from "@/assets/demo.mp3.asset.json";
+import homepageAudio from "@/assets/demo-homepage.wav.asset.json";
 
-let audioInstance: HTMLAudioElement | null = null;
+type DemoKey = "demo" | "homepage";
 
-export const toggleAudio = () => {
-  if (!audioInstance) {
-    audioInstance = new Audio(demoAudio.url);
+const audioInstances: Record<DemoKey, HTMLAudioElement | null> = {
+  demo: null,
+  homepage: null,
+};
+
+const toggleInstance = (key: DemoKey, url: string) => {
+  if (!audioInstances[key]) {
+    audioInstances[key] = new Audio(url);
   }
 
-  if (audioInstance.paused) {
-    audioInstance.play().catch(error => {
-      console.error('Error playing audio:', error);
+  const audio = audioInstances[key]!;
+
+  if (audio.paused) {
+    audio.play().catch(error => {
+      console.error("Error playing audio:", error);
     });
   } else {
-    audioInstance.pause();
+    audio.pause();
   }
 
-  return !audioInstance.paused;
+  return !audio.paused;
 };
 
-export const isAudioPlaying = () => {
-  return audioInstance && !audioInstance.paused;
-};
+export const toggleAudio = () => toggleInstance("demo", demoAudio.url);
+
+export const toggleHomepageAudio = () => toggleInstance("homepage", homepageAudio.url);
+
+export const isAudioPlaying = () =>
+  Object.values(audioInstances).some(audio => audio && !audio.paused);
