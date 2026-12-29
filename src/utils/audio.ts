@@ -1,8 +1,10 @@
+import demoAudio from "@/assets/demo.mp3.asset.json";
+
 let audioInstance: HTMLAudioElement | null = null;
 
 export const toggleAudio = () => {
   if (!audioInstance) {
-    audioInstance = new Audio('/audio/demo.wav');
+    audioInstance = new Audio(demoAudio.url);
   }
 
   if (audioInstance.paused) {
